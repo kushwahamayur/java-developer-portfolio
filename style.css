@@ -1,3 +1,277 @@
+
+/* =========================
+   PORTFOLIO ANIMATIONS
+========================= */
+
+/* Hero entrance animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hero text animation */
+.hero-copy {
+    animation: fadeInLeft 1s ease both;
+}
+
+.hero-card {
+    animation: fadeInRight 1s ease both;
+}
+
+/* Profile card floating effect */
+.hero-card {
+    animation:
+        fadeInRight 1s ease both,
+        floatCard 4s ease-in-out 1s infinite;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Animated accent text */
+.hero h1 span {
+    display: inline-block;
+    animation: glowText 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+    from {
+        text-shadow: 0 0 5px #71e4c255;
+    }
+
+    to {
+        text-shadow: 0 0 20px #71e4c288;
+    }
+}
+
+/* Profile image animation */
+.avatar {
+    animation: profilePulse 3s ease-in-out infinite;
+}
+
+@keyframes profilePulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 #71e4c233;
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px #71e4c200;
+    }
+}
+
+/* Availability indicator */
+.availability span {
+    animation: blinkStatus 1.5s infinite;
+}
+
+@keyframes blinkStatus {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.3);
+    }
+}
+
+/* Scroll reveal animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skill and project card hover effects */
+.skill,
+.project {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.skill:hover,
+.project:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: 0 15px 35px #71e4c222;
+}
+
+/* Animated card shine */
+.skill::before,
+.project::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        #ffffff12,
+        transparent
+    );
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.skill:hover::before,
+.project:hover::before {
+    left: 150%;
+}
+
+/* Skill icons animation */
+.skill-icon {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+.skill:hover .skill-icon {
+    transform: rotate(10deg) scale(1.2);
+}
+
+/* Buttons animation */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #71e4c233;
+}
+
+/* Navigation link underline */
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Social links animation */
+.socials a {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.socials a:hover {
+    transform: translateY(-3px);
+}
+
+/* Contact box animation */
+.contact-box {
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+    border-color: #71e4c255;
+}
+
+/* Footer link */
+footer a {
+    transition: transform 0.3s ease;
+}
+
+footer a:hover {
+    display: inline-block;
+    transform: translateY(-4px);
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+nav a.active-link {
+    color: var(--accent);
+}
+
+nav a.active-link::after {
+    width: 100%;
+}
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
